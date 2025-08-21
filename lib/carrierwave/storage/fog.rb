@@ -64,6 +64,7 @@ module CarrierWave
         def eager_load
           # see #1198. This will hopefully no longer be necessary in future release of fog
           fog_credentials = CarrierWave::Uploader::Base.fog_credentials
+          puts "=================================#{fog_credentials.inspect}"
           if fog_credentials.present?
             CarrierWave::Storage::Fog.connection_cache[fog_credentials] ||= ::Fog::Storage.new(fog_credentials)
           end
